@@ -7,6 +7,21 @@
 
 **MedKarute** (formerly `research-helper`) is a chat-driven research assistant: an agent (orchestrator) runs the research workflow via chat, writes results to Markdown under `research/{slug}/`, and calls two MCP servers — **MarkItDown** (new PDFs) and **endnote-mcp** (curated EndNote library). Governance (`AGENTS.md`, `CLAUDE.md`, `docs/`) defines how the agent behaves; research data lives in separate per-project folders.
 
+## MedKarute vs NotebookLM
+
+NotebookLM is a hosted app, ready to use. MedKarute is a **harness** — you wire it onto an agent coding tool, and output lives in files (`research/{slug}/`), not a ready-made app. Different category, not a head-to-head.
+
+| | **NotebookLM** | **MedKarute** |
+|---|---|---|
+| Setup | Low | Higher (MCP, per-project git) |
+| Storage | Cloud notebook | Git-tracked Markdown |
+| Best fit | Quick Q&A, skim summaries | Longitudinal research, citations, deliverables |
+| Token model | Google pricing | Savings **conditional** — only if you follow the load map (one sub-INDEX at a time) |
+
+**Note:** careless use (dumping all of `papers/`+`sessions/`+`insights/`) costs *more* than NotebookLM. MCP is orchestrator-only — subagents don't touch tools — so the token efficiency is discipline, not automatic.
+
+**Pick:** NotebookLM for fast reading with no setup. MedKarute when research must accumulate in files, survive across sessions, and connect to EndNote + Word.
+
 ## Getting started
 
 1. Clone or open this repo.
@@ -44,10 +59,11 @@ Artifacts, INDEX routing, per-project git → [docs/guides/research/00-overview.
 
 | Tool | Role in MedKarute |
 |------|-------------------------|
-| **MarkItDown MCP** | Convert new PDFs → token-efficient Markdown for the agent (papers not yet in EndNote) |
-| **endnote-mcp** | Read curated EndNote library — search, deep PDF read, citation/bibliography. Read-only (writes via EndNote desktop) |
+| **[MarkItDown MCP](https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp)** | Convert new PDFs → token-efficient Markdown for the agent (papers not yet in EndNote). `uvx markitdown-mcp` |
+| **[endnote-mcp](https://github.com/gokmengokhan/endnote-mcp)** | Read curated EndNote library — search, deep PDF read, citation/bibliography. Read-only (writes via EndNote desktop). `uvx endnote-mcp serve` |
 | **[WhySchools / context-mapping](https://github.com/WhySchools/context-mapping)** (context-gen) | **Same lineage** — [WhySchools](https://github.com/WhySchools) *Human is the brain* agentic workflow: shared memory in `.context/` (GLOBAL, MILESTONES, TENSIONS, modules). This repo adopts that governance layout → [`.context/GLOBAL.md`](.context/GLOBAL.md). Early MCP brainstorm archived in [`docs/raws/research-helper.md`](docs/raws/research-helper.md). **Not a runtime dependency** for research sessions |
 | **Markpad** | Local `.md` viewer for the user — not an MCP, viewer only |
+| **[md-to-docx](https://github.com/pickle-an/md-to-docx-skill)** (agent skill) | Convert `writing/*.md` → formatted Word `.docx` (versioning, TOC, front-matter). Vendored copy → [`.agents/skills/md-to-docx/`](.agents/skills/md-to-docx/) (Python). Update reference: [awesome-copilot `SKILL.md`](https://github.com/github/awesome-copilot/blob/main/skills/md-to-docx/SKILL.md). Not an MCP |
 
 ## Quick links
 
@@ -58,3 +74,5 @@ Artifacts, INDEX routing, per-project git → [docs/guides/research/00-overview.
 | [docs/guides/research/00-overview.md](docs/guides/research/00-overview.md) | `research/` workflow detail |
 | [docs/decisions/endnote-workflow.md](docs/decisions/endnote-workflow.md) | EndNote workflow (canonical) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Đóng góp — test thật, báo lỗi, sửa governance |
+| [.agents/skills/md-to-docx/](.agents/skills/md-to-docx/) | Markdown → Word skill (`SKILL.md`, upstream link) |
+| [.agents/README.md](.agents/README.md) | Agent skills layout, cross-agent symlinks |

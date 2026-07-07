@@ -57,6 +57,6 @@ research/{slug}/
 | [insights.md](insights.md) | Mental model |
 | [writing.md](writing.md) | Prose, citation |
 
-## Pack / share (defer)
+## Pack / share (ZIP, không git)
 
-Khi cần chuyển máy không qua git remote: `tools/pack-share.sh` (chưa code — xem `docs/raws/pack-share-script-plan.md`).
+Gói ZIP cho máy không dùng git: script `tools/pack-share.sh` + ghi chú `share/BAN-CAP-NHAT-*.md` — **gitignore**, chỉ trên máy maintain, không commit.

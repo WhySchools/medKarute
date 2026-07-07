@@ -1,5 +1,13 @@
 /research/
 .local/
-share/out/
+share/
+tools/pack-share.sh
 .mcp.json
 /docs/raws
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.agents/skills/**/.venv/
+.agents/skills/md-to-docx copilot/
